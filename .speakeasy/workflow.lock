@@ -1,18 +1,25 @@
-speakeasyVersion: 1.310.0
+speakeasyVersion: 1.813.4
 sources:
     openapi:
         sourceNamespace: openapi
-        sourceRevisionDigest: sha256:3099fc4c926ab05099ea5c4cbb918e6423a03874cea38c8791efa7efbe6c5706
-        sourceBlobDigest: sha256:234f83b39101f22af624857db75abc2440fbe9c279d457ab0a7c8a393245cab1
+        sourceRevisionDigest: sha256:e449d05a1fddb23a2c4c7585a6cb792b0670670e79c07f1be96728266cc03478
+        sourceBlobDigest: sha256:dd00e67f7106c5b50dbe0f75867f30ad4e3961c4b160364b3cd2d84d6b80448c
         tags:
             - latest
+            - "2018-02-08"
 targets:
     my-first-target:
         source: openapi
         sourceNamespace: openapi
         sourceRevisionDigest: sha256:3099fc4c926ab05099ea5c4cbb918e6423a03874cea38c8791efa7efbe6c5706
         sourceBlobDigest: sha256:234f83b39101f22af624857db75abc2440fbe9c279d457ab0a7c8a393245cab1
-        outLocation: /Users/mike.lueders/dev/shippo-php-sdk
+    php:
+        source: openapi
+        sourceNamespace: openapi
+        sourceRevisionDigest: sha256:e449d05a1fddb23a2c4c7585a6cb792b0670670e79c07f1be96728266cc03478
+        sourceBlobDigest: sha256:dd00e67f7106c5b50dbe0f75867f30ad4e3961c4b160364b3cd2d84d6b80448c
+        codeSamplesNamespace: openapi-php-code-samples
+        codeSamplesRevisionDigest: sha256:d5ab98b786f5419ac5d423648106ac293b9ab1987cea414a1ce10a34128cec33
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -23,6 +30,16 @@ workflow:
             registry:
                 location: registry.speakeasyapi.dev/shippo/shippo/openapi
     targets:
-        my-first-target:
+        php:
             target: php
             source: openapi
+            publish:
+                packagist:
+                    username: tech@shippo.com
+                    token: $packagist_token
+            codeSamples:
+                registry:
+                    location: registry.speakeasyapi.dev/shippo/shippo/openapi-php-code-samples
+                labelOverride:
+                    fixedValue: Php (SDK)
+                blocking: false
